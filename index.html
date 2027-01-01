@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="description" content="BASTION ZERO: ORBITAL DEFENSE. Maze-building tower defense in the browser. Every turret you place reroutes the enemy." />
+    <meta name="theme-color" content="#16181b" />
+    <title>BASTION ZERO: ORBITAL DEFENSE</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body data-screen="menu">
+    <canvas id="view" aria-label="Battlefield"></canvas>
+    <div id="alarm"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <main id="menu">
+      <header>
+        <h1>Bastion Zero</h1>
+        <p>Orbital Defense</p>
+      </header>
+      <section id="maps" role="radiogroup" aria-label="Map"></section>
+      <div class="go">
+        <button id="start" class="primary">Defend</button>
+        <p>Turrets are walls. Build a maze, keep one way open, and hold the core for 20 waves.</p>
+      </div>
+    </main>
+
+    <div id="hud">
+      <div id="stats" class="panel">
+        <div><span>Core</span><b id="h-lives">20</b></div>
+        <div><span>Credits</span><b id="h-credits">0</b></div>
+        <div><span>Score</span><b id="h-score">0</b></div>
+        <div><span>Kills</span><b id="h-kills">0</b></div>
+      </div>
+
+      <div id="wave" class="panel">
+        <div class="row"><b id="h-wave">Wave 0/20</b><span id="h-left"></span></div>
+        <div class="bar"><i id="h-progress"></i></div>
+        <button id="send"><span id="h-send">Start wave 1</span><kbd>N</kbd></button>
+        <p id="h-next"></p>
+      </div>
+
+      <div id="tools" class="panel">
+        <div id="speeds" role="radiogroup" aria-label="Speed">
+          <button data-speed="0" role="radio" aria-label="Pause" title="Pause (Space)"><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z" /></svg></button>
+          <button data-speed="1" role="radio">1×</button>
+          <button data-speed="2" role="radio">2×</button>
+          <button data-speed="3" role="radio">3×</button>
+        </div>
+        <button id="b-sound" aria-pressed="true" title="Sound (M)">Sound</button>
+        <button id="b-menu">Menu</button>
+      </div>
+
+      <div id="boss" class="panel" hidden><div class="row"><b id="h-boss">Juggernaut</b><span id="h-boss-hp"></span></div><div class="bar"><i id="h-boss-bar"></i></div></div>
+
+      <div id="damage" class="panel" hidden><div class="row"><b>Damage</b><span id="h-dps"></span></div><ul id="h-damage"></ul></div>
+
+      <aside id="inspect" class="panel" hidden>
+        <div class="row"><b id="i-name"></b><button id="i-close" aria-label="Close">×</button></div>
+        <p id="i-tier"></p>
+        <dl id="i-stats"></dl>
+        <div id="i-modes" role="radiogroup" aria-label="Target"></div>
+        <button id="i-upgrade"><span></span><kbd>U</kbd></button>
+        <button id="i-sell"><span></span><kbd>X</kbd></button>
+      </aside>
+
+      <div id="toast" role="status"></div>
+      <p id="tip"></p>
+      <div id="build" class="panel">
+        <div id="cards"></div>
+        <button id="strike" title="Orbital Ion Strike (Q)"><svg viewBox="0 0 32 32"><path d="M14 1h4l1 17h-6z" /><path d="M16 15a11 5 0 1 0 .01 0zm0 3a6.500 2.500 0 1 1-.01 0z" fill-rule="evenodd" /></svg><span class="name">Ion Strike</span><span class="cost" id="h-strike">Ready</span><kbd>Q</kbd><i id="h-cool"></i></button>
+      </div>
+    </div>
+
+    <div id="over" hidden>
+      <div class="panel">
+        <h2 id="o-title"></h2>
+        <p id="o-text"></p>
+        <dl id="o-stats"></dl>
+        <button id="o-endless" class="primary">Keep going, endless</button>
+        <button id="o-again">Play again</button>
+        <button id="o-menu">Choose a map</button>
+      </div>
+    </div>
+
+    <noscript>BASTION ZERO needs JavaScript and WebGL2.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
